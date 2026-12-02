@@ -342,3 +342,52 @@
   .hours__row { grid-template-columns: 1fr; }
   .hours__note { grid-column: 1; }
 }
+
+/* ── Blog ── */
+.post-list { display: grid; gap: var(--space-4); }
+.post-list__item h2 { margin: var(--space-2) 0; font-size: 1.5rem; }
+.post-list__item h2 a { color: var(--text-primary); text-decoration: none; }
+.post-list__item h2 a:hover { color: var(--spk-action); }
+.post-list__item p:last-child { margin-bottom: 0; }
+.site .post-tool-note { margin-top: var(--space-4); font-size: var(--text-small); color: var(--text-muted); }
+.prose pre { background: var(--spk-petrol-dark); color: #fff; padding: var(--space-4); border-radius: var(--radius-sm); overflow-x: auto; font-size: .875rem; line-height: 1.55; }
+.prose pre code { background: none; padding: 0; color: inherit; }
+.prose :not(pre) > code { background: var(--spk-mist); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+
+/* ── Stats dashboard (/stats/) ── */
+.stats-login { max-width: 460px; }
+.stats-login label { display: block; font-weight: 600; margin-bottom: var(--space-2); color: var(--text-primary); }
+.stats-login__row { display: flex; gap: var(--space-2); }
+.stats-login input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-btn); font: inherit; }
+.stats-msg { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: var(--text-small); }
+.stats-bar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
+.stats-ranges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.stats-ranges [aria-pressed="true"] { background: var(--spk-action); border-color: var(--spk-action); color: #fff; }
+.stats-bar .spk-meta { margin: 0; }
+.stats-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4); }
+.stats-tile .spk-meta { margin: 0 0 var(--space-2); }
+.stats-tile__value { margin: 0; font-family: var(--font-display, var(--font-heading)); font-size: 1.75rem; line-height: 1.15; color: var(--text-primary); overflow-wrap: anywhere; }
+.stats-chart { margin-bottom: var(--space-4); }
+.stats-chart h2, .stats-list h2 { font-size: 1.125rem; margin: 0 0 var(--space-3); }
+.stats-chart__plot { position: relative; }
+.stats-chart__plot svg { display: block; width: 100%; height: auto; }
+.stats-bar-mark { fill: var(--spk-action); }
+.stats-grid-line { stroke: var(--border-default); stroke-width: 1; }
+.stats-axis { stroke: var(--border-strong); stroke-width: 1; }
+.stats-tick { fill: var(--text-muted); font: 11px var(--font-mono); }
+.stats-hit { fill: transparent; outline: none; }
+.stats-hit:hover, .stats-hit:focus { fill: rgba(47, 111, 163, .08); }
+.stats-tip { position: absolute; transform: translate(-50%, calc(-100% - 8px)); background: var(--spk-ink); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.stats-list--wide { grid-column: 1 / -1; }
+.stats-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+.stats-table th, .stats-table td { padding: 6px 0; border-top: 1px solid var(--border-default); vertical-align: middle; }
+.stats-table tr:first-child th, .stats-table tr:first-child td { border-top: 0; }
+.stats-table th { text-align: left; font-weight: 500; color: var(--text-primary); max-width: 0; width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: var(--space-3); }
+.stats-table__bar span { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--spk-action); }
+.stats-table__num { text-align: right; font-family: var(--font-mono); color: var(--text-primary); width: 4.5em; padding-left: var(--space-3) !important; }
+.stats-table__share { text-align: right; font-family: var(--font-mono); color: var(--text-muted); width: 3.5em; }
+@media (max-width: 800px) {
+  .stats-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-grid { grid-template-columns: 1fr; }
+}

@@ -12,6 +12,8 @@ Source: *Sparkurity Training Platform — Messaging & Website Copy* (2 Oct 2026)
 | CTAs | "Start now", "Join next cohort", "Sign in" go to the platform. URL is a placeholder: `params.platformURL` in `hugo.toml`. "Book a demo" / "Talk to us" go to `/contact/`. |
 | Languages | English at launch, LV-ready: all UI strings in `i18n/en.yaml`, all copy in content front matter. Adding Latvian = uncomment `[languages.lv]`, add `i18n/lv.yaml` and `*.lv.md` files. No layout changes. |
 | Instructors | Instructor pillar on the homepage **and** a dedicated `/for-instructors/` page. |
+| Analytics | Own cookieless counter, no consent banner: `static/js/stats.js` → Netlify function `/api/hit` → daily aggregate counters in Netlify Blobs (no IP, no visitor ID, no cookies; page views only, no unique visitors). Dashboard at `/stats/` (noindex) reads `/api/stats`, protected by the `STATS_TOKEN` environment variable. No GA / LinkedIn tags. |
+| Free tools | `/tools/pii-anonymizer/app/` is a self-contained static page built from `tools/pii-anonymizer/` (AGPL-3.0, because it embeds MuPDF; the licence covers that folder and the built file only). Rebuild with `npm run build` there and commit the output. |
 | Brand | Domain sparkurity.com, name "Sparkurity" everywhere (no Peak Defence OÜ). Legal entity in the footer is `params.legalEntity`. |
 
 ## Site map
@@ -30,6 +32,9 @@ Source: *Sparkurity Training Platform — Messaging & Website Copy* (2 Oct 2026)
 /for-instructors/          Teach with Sparkurity
 /for-professionals/        Individual learners
 /approach/                 Methodology: evidence review + full references
+/blog/                     Posts (layouts/blog/); first post: local-pii-anonymizer
+/tools/pii-anonymizer/app/ Free tool, static file, not a Hugo page
+/stats/                    Internal statistics dashboard (noindex, token)
 /contact/                  Book a demo / talk to us (Netlify form)
 /privacy/  /terms/         Placeholders — must be written before launch
 ```
@@ -45,6 +50,8 @@ Source: *Sparkurity Training Platform — Messaging & Website Copy* (2 Oct 2026)
 | `_default/audience.html` | the three "for…" pages | front matter: hero, pains, proof, objections, featured courses |
 | `_default/single.html` | approach, privacy, terms | Markdown body (prose layout) |
 | `_default/contact.html` | `/contact/` | front matter + form |
+| `blog/list.html`, `blog/single.html` | `/blog/` and posts | front matter (`kicker`, `intro`, `date`, optional `tool` buttons) + Markdown body |
+| `_default/stats.html` | `/stats/` | front matter (`labels`, `ranges`); data from `/api/stats` via `static/js/stats-dashboard.js` |
 
 Partials: `head`, `nav`, `footer`, `section-head`, `course-card`, `faq`, `cta-band`, `evidence`, `icon`.
 
@@ -95,7 +102,8 @@ faq: [{q, a}], org_cta
 6. **Instructors** — names, credentials and bios for the three cohort courses; next cohort dates.
 7. **[confirm] values** in the catalogue: Course 1 length (30 min vs 3 min), Course 2 length, weekly self-study hours, Course 4 length (5 weeks proposal), Digital Law scope (Data Act?).
 8. **Contact form** — Netlify Forms OK, or route to the platform / an email address?
-9. **Analytics** — reuse the jurispuce.com GA/LinkedIn tags, new properties, or none (no consent banner yet)?
+9. ~~Analytics~~ — decided: own cookieless counter, see Decisions. Set `STATS_TOKEN` in Netlify before launch. Privacy-policy wording is drafted in `content/privacy.md` and needs legal review.
+10. **Google Fonts** — pages load fonts from fonts.googleapis.com, which sends each visitor's IP address to Google. Self-host the fonts if the "no personal data to third parties" position should hold for the whole site.
 
 ## Build phases
 

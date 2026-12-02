@@ -10,3 +10,8 @@
 
 [context.branch-deploy]
   command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+
+# Serverless functions: cookieless statistics (/api/hit, /api/stats)
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

@@ -1,0 +1,8 @@
+{
+  "name": "sparkurity.com-web",
+  "private": true,
+  "description": "Only needed for the Netlify functions in netlify/functions (site statistics). Hugo itself needs no Node packages.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

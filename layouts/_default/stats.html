@@ -1,0 +1,36 @@
+{{ define "main" }}
+<section class="page-hero page-hero--light">
+  <div class="container">
+    {{ with .Params.kicker }}<p class="spk-kicker">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</section>
+<section class="section stats" data-stats data-labels="{{ .Params.labels | jsonify }}">
+  <div class="container">
+    <form class="spk-card stats-login" data-stats-login hidden>
+      <label for="stats-token">{{ .Params.labels.token }}</label>
+      <div class="stats-login__row">
+        <input id="stats-token" type="password" autocomplete="off" required>
+        <button class="spk-btn spk-btn--primary" type="submit">{{ .Params.labels.show }}</button>
+      </div>
+      <p class="stats-msg" data-stats-msg role="status"></p>
+    </form>
+    <div data-stats-body hidden>
+      <div class="stats-bar">
+        <div class="stats-ranges" role="group" aria-label="{{ .Params.labels.period }}">
+          {{ range .Params.ranges }}<button class="spk-btn spk-btn--secondary spk-btn--sm" type="button" data-days="{{ .days }}" aria-pressed="false">{{ .label }}</button>{{ end }}
+        </div>
+        <p class="spk-meta" data-stats-period></p>
+      </div>
+      <div class="stats-tiles" data-stats-tiles></div>
+      <div class="spk-card stats-chart">
+        <h2>{{ .Params.labels.per_day }}</h2>
+        <div class="stats-chart__plot" data-stats-chart></div>
+      </div>
+      <div class="stats-grid" data-stats-lists></div>
+    </div>
+  </div>
+</section>
+<script src="{{ "js/stats-dashboard.js" | relURL }}" defer></script>
+{{ end }}

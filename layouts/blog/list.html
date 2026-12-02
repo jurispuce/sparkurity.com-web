@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="page-hero page-hero--light">
+  <div class="container container--reading">
+    {{ with .Params.kicker }}<p class="spk-kicker">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</section>
+<section class="section">
+  <div class="container container--reading post-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <article class="spk-card post-list__item">
+      <p class="spk-meta">{{ with .Params.kicker }}{{ . }} · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
