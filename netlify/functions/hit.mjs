@@ -12,7 +12,8 @@ export default async (req, context) => {
   const origin = req.headers.get("origin");
   if (origin) { try { if (new URL(origin).host !== url.host) return empty(403); } catch { return empty(403); } }
   // count the live site only, not deploy previews
-  if (process.env.CONTEXT && process.env.CONTEXT !== "production") return empty();
+  const deployContext = context?.deploy?.context || process.env.CONTEXT;   // runtime context first; CONTEXT is a build-time variable
+  if (deployContext && deployContext !== "production") return empty();
 
   let body;
   try { body = JSON.parse((await req.text()).slice(0, 2000)); } catch { return empty(400); }
